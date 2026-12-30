@@ -671,9 +671,7 @@ function isInside(
  * @param {Array<Object>} list list of objects which might contain the 'group' attribute
  * @returns {boolean} true if all the objects in the list are marked as grouped
  */
-function allGrouped(
-  list: { grouped: boolean; lrCoordinates: Position[] }[]
-): boolean {
+function allGrouped(list: readonly { readonly grouped: boolean }[]): boolean {
   for (let i = 0; i < list.length; i++) {
     if (list[i].grouped === false) {
       return false;

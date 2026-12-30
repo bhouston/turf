@@ -1,5 +1,4 @@
 import {
-  BBox,
   Feature,
   FeatureCollection,
   LineString,
@@ -100,7 +99,10 @@ function createSegments(coords: number[][], properties: any) {
  * @param {Array<number>} coords2 Point coordinate
  * @returns {BBox} [west, south, east, north]
  */
-function bbox(coords1: number[], coords2: number[]): BBox {
+function bbox(
+  coords1: number[],
+  coords2: number[]
+): [number, number, number, number] {
   const x1 = coords1[0];
   const y1 = coords1[1];
   const x2 = coords2[0];

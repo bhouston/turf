@@ -175,14 +175,19 @@ class Spline {
   }
 }
 
-function bezier(t: number, p1: Point, c1: Point, c2: Point, p2: Point) {
+function bezier(
+  t: number,
+  p1: Point,
+  c1: Point,
+  c2: Point,
+  p2: Point
+): { readonly x: number; readonly y: number; readonly z: number } {
   const b = B(t);
-  const pos = {
+  return {
     x: p2.x * b[0] + c2.x * b[1] + c1.x * b[2] + p1.x * b[3],
     y: p2.y * b[0] + c2.y * b[1] + c1.y * b[2] + p1.y * b[3],
     z: p2.z * b[0] + c2.z * b[1] + c1.z * b[2] + p1.z * b[3],
   };
-  return pos;
 }
 function B(t: number) {
   const t2 = t * t;

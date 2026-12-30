@@ -23,9 +23,9 @@ function ab(segment: [number, number][]): [number, number] {
  * @private
  * @param {Array<number>} v1 coordinates [x, y]
  * @param {Array<number>} v2 coordinates [x, y]
- * @returns {Array<number>} Cross Product
+ * @returns {number} Cross Product
  */
-function crossProduct(v1: [number, number], v2: [number, number]) {
+function crossProduct(v1: [number, number], v2: [number, number]): number {
   return v1[0] * v2[1] - v2[0] * v1[1];
 }
 

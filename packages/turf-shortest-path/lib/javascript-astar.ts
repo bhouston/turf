@@ -21,6 +21,26 @@ function getHeap() {
   });
 }
 
+function manhattan(
+  pos0: { readonly x: number; readonly y: number },
+  pos1: { readonly x: number; readonly y: number }
+) {
+  var d1 = Math.abs(pos1.x - pos0.x);
+  var d2 = Math.abs(pos1.y - pos0.y);
+  return d1 + d2;
+}
+
+function diagonal(
+  pos0: { readonly x: number; readonly y: number },
+  pos1: { readonly x: number; readonly y: number }
+) {
+  var D = 1;
+  var D2 = Math.sqrt(2);
+  var d1 = Math.abs(pos1.x - pos0.x);
+  var d2 = Math.abs(pos1.y - pos0.y);
+  return D * (d1 + d2) + (D2 - 2 * D) * Math.min(d1, d2);
+}
+
 /**
  * Astar
  * @private
@@ -126,24 +146,8 @@ export var astar = {
   },
   // See list of heuristics: http://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html
   heuristics: {
-    manhattan: function (
-      pos0: { x: number; y: number },
-      pos1: { x: number; y: number }
-    ) {
-      var d1 = Math.abs(pos1.x - pos0.x);
-      var d2 = Math.abs(pos1.y - pos0.y);
-      return d1 + d2;
-    },
-    diagonal: function (
-      pos0: { x: number; y: number },
-      pos1: { x: number; y: number }
-    ) {
-      var D = 1;
-      var D2 = Math.sqrt(2);
-      var d1 = Math.abs(pos1.x - pos0.x);
-      var d2 = Math.abs(pos1.y - pos0.y);
-      return D * (d1 + d2) + (D2 - 2 * D) * Math.min(d1, d2);
-    },
+    manhattan,
+    diagonal,
   },
   cleanNode: function (node: GridNode) {
     node.f = 0;
@@ -278,7 +282,7 @@ export class GridNode {
   weight: number;
 
   visited: boolean = false;
-  parent?: GridNode;
+  parent: GridNode | undefined;
   h: number = 0;
   g: number = 0;
   f: number = 0;

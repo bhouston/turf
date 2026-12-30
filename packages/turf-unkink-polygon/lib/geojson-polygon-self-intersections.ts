@@ -150,7 +150,7 @@ function intersect(
   end0: number[],
   start1: number[],
   end1: number[]
-) {
+): number[] | null {
   if (
     equalArrays(start0, start1) ||
     equalArrays(start0, end1) ||
@@ -176,7 +176,7 @@ function intersect(
 }
 
 // Function to compare Arrays of numbers. From http://stackoverflow.com/questions/7837456/how-to-compare-arrays-in-javascript
-function equalArrays(array1: any[], array2: any[]) {
+function equalArrays(array1: readonly number[], array2: readonly number[]) {
   // if the other array is a falsy value, return
   if (!array1 || !array2) return false;
 
@@ -184,14 +184,7 @@ function equalArrays(array1: any[], array2: any[]) {
   if (array1.length !== array2.length) return false;
 
   for (var i = 0, l = array1.length; i < l; i++) {
-    // Check if we have nested arrays
-    if (array1[i] instanceof Array && array2[i] instanceof Array) {
-      // recurse into the nested arrays
-      if (!equalArrays(array1[i], array2[i])) return false;
-    } else if (array1[i] !== array2[i]) {
-      // Warning - two different object instances will never be equal: {x:20} !== {x:20}
-      return false;
-    }
+    if (array1[i] !== array2[i]) return false;
   }
   return true;
 }

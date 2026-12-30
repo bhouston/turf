@@ -105,64 +105,41 @@ function kinks<T extends LineString | MultiLineString | Polygon | MultiPolygon>(
 
 // modified from http://jsfiddle.net/justin_c_rounds/Gd2S2/light/
 function lineIntersects(
-  line1StartX: any,
-  line1StartY: any,
-  line1EndX: any,
-  line1EndY: any,
-  line2StartX: any,
-  line2StartY: any,
-  line2EndX: any,
-  line2EndY: any
-) {
+  line1StartX: number,
+  line1StartY: number,
+  line1EndX: number,
+  line1EndY: number,
+  line2StartX: number,
+  line2StartY: number,
+  line2EndX: number,
+  line2EndY: number
+): [number, number] | null {
   // if the lines intersect, the result contains the x and y of the
-  // intersection (treating the lines as infinite) and booleans for whether
-  // line segment 1 or line segment 2 contain the point
-  let denominator;
-  let a;
-  let b;
-  let numerator1;
-  let numerator2;
-  const result = {
-    x: null,
-    y: null,
-    onLine1: false,
-    onLine2: false,
-  };
-  denominator =
+  // intersection, otherwise it is null
+  const denominator =
     (line2EndY - line2StartY) * (line1EndX - line1StartX) -
     (line2EndX - line2StartX) * (line1EndY - line1StartY);
   if (denominator === 0) {
-    if (result.x !== null && result.y !== null) {
-      return result;
-    } else {
-      return false;
-    }
+    return null;
   }
-  a = line1StartY - line2StartY;
-  b = line1StartX - line2StartX;
-  numerator1 = (line2EndX - line2StartX) * a - (line2EndY - line2StartY) * b;
-  numerator2 = (line1EndX - line1StartX) * a - (line1EndY - line1StartY) * b;
-  a = numerator1 / denominator;
-  b = numerator2 / denominator;
+  const dy = line1StartY - line2StartY;
+  const dx = line1StartX - line2StartX;
+  const numerator1 =
+    (line2EndX - line2StartX) * dy - (line2EndY - line2StartY) * dx;
+  const numerator2 =
+    (line1EndX - line1StartX) * dy - (line1EndY - line1StartY) * dx;
+  const a = numerator1 / denominator;
+  const b = numerator2 / denominator;
 
-  // if we cast these lines infinitely in both directions, they intersect here:
-  result.x = line1StartX + a * (line1EndX - line1StartX);
-  result.y = line1StartY + a * (line1EndY - line1StartY);
-
-  // if line1 is a segment and line2 is infinite, they intersect if:
-  if (a >= 0 && a <= 1) {
-    result.onLine1 = true;
+  // if line1 and line2 are segments, they intersect if the point where the
+  // infinite lines intersect is on both of them
+  if (a >= 0 && a <= 1 && b >= 0 && b <= 1) {
+    return [
+      line1StartX + a * (line1EndX - line1StartX),
+      line1StartY + a * (line1EndY - line1StartY),
+    ];
   }
-  // if line2 is a segment and line1 is infinite, they intersect if:
-  if (b >= 0 && b <= 1) {
-    result.onLine2 = true;
-  }
-  // if line1 and line2 are segments, they intersect if both of the above are true
-  if (result.onLine1 && result.onLine2) {
-    return [result.x, result.y];
-  } else {
-    return false;
-  }
+  return null;
 }
 
 export { kinks };

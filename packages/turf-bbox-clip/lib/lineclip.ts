@@ -98,10 +98,10 @@ export function polygonclip(points: number[][], bbox: BBox): number[][] {
 // intersect a segment against one of the 4 lines that make up the bbox
 
 function intersect(
-  a: number[],
-  b: number[],
+  a: readonly number[],
+  b: readonly number[],
   edge: number,
-  bbox: BBox
+  bbox: readonly number[]
 ): number[] | null {
   return edge & 8
     ? [a[0] + ((b[0] - a[0]) * (bbox[3] - a[1])) / (b[1] - a[1]), bbox[3]] // top
@@ -121,7 +121,7 @@ function intersect(
 //    mid  0001  0000  0010
 // bottom  0101  0100  0110
 
-function bitCode(p: number[], bbox: BBox) {
+function bitCode(p: readonly number[], bbox: readonly number[]) {
   var code = 0;
 
   if (p[0] < bbox[0]) code |= 1;

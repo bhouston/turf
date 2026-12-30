@@ -89,7 +89,7 @@ function booleanPointInPolygon<
  * @param {BBox} bbox BBox [west, south, east, north]
  * @returns {boolean} true/false if point is inside BBox
  */
-function inBBox(pt: number[], bbox: BBox) {
+function inBBox(pt: readonly number[], bbox: readonly number[]) {
   return (
     bbox[0] <= pt[0] && bbox[1] <= pt[1] && bbox[2] >= pt[0] && bbox[3] >= pt[1]
   );

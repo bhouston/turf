@@ -125,7 +125,7 @@ class Triangle {
   }
 }
 
-function byX(a: Pt, b: Pt) {
+function byX(a: { readonly x: number }, b: { readonly x: number }) {
   return b.x - a.x;
 }
 

@@ -146,7 +146,7 @@ function autoCompleteCoords(coords: Position[]) {
  * @param {Array<number>} bbox BBox [west, south, east, north]
  * @returns {number} very quick area calculation
  */
-function calculateArea(bbox: BBox) {
+function calculateArea(bbox: readonly number[]) {
   var west = bbox[0];
   var south = bbox[1];
   var east = bbox[2];

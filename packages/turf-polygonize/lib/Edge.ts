@@ -7,12 +7,12 @@ import { EdgeRing } from "./EdgeRing.js";
  * This class is inspired by GEOS's geos::operation::polygonize::PolygonizeDirectedEdge
  */
 class Edge {
-  public label?: number;
-  public symetric?: Edge;
+  public label: number | undefined;
+  public symetric: Edge | undefined;
   public from: Node;
   public to: Node;
-  public next?: Edge;
-  public ring?: EdgeRing;
+  public next: Edge | undefined;
+  public ring: EdgeRing | undefined;
 
   /**
    * Creates or get the symetric Edge.

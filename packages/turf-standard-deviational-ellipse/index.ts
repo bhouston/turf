@@ -179,7 +179,10 @@ function standardDeviationalEllipse(
  * @param {Position} center Array of [X, Y]
  * @returns {Object} { x: n, y: m }
  */
-function getDeviations(coordinates: Position, center: Position) {
+function getDeviations(
+  coordinates: Position,
+  center: Position
+): { readonly x: number; readonly y: number } {
   return {
     x: coordinates[0] - center[0],
     y: coordinates[1] - center[1],

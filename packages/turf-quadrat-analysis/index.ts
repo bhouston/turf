@@ -198,7 +198,7 @@ const K_TABLE = {
  * @param {BBox} bbox BBox [west, south, east, north]
  * @returns {boolean} true/false if point is inside BBox
  */
-function inBBox(pt: number[], bbox: BBox) {
+function inBBox(pt: readonly number[], bbox: readonly number[]) {
   return (
     bbox[0] <= pt[0] && bbox[1] <= pt[1] && bbox[2] >= pt[0] && bbox[3] >= pt[1]
   );
@@ -211,17 +211,11 @@ function inBBox(pt: number[], bbox: BBox) {
  * @returns {number} the factorial of num
  */
 function factorial(num: number) {
-  const f: number[] = [];
-  function inner(n: number): number {
-    if (n === 0 || n === 1) {
-      return 1;
-    }
-    if (f[n] > 0) {
-      return f[n];
-    }
-    return (f[n] = inner(n - 1) * n);
+  let result: number = 1;
+  for (let i = 2; i <= num; i++) {
+    result = result * i;
   }
-  return inner(num);
+  return result;
 }
 
 export { QuadratAnalysisResult, quadratAnalysis };

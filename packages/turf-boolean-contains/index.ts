@@ -568,7 +568,7 @@ function isPointOnPolygonBoundary(point: Position, polygon: Polygon): boolean {
   });
 }
 
-function doBBoxOverlap(bbox1: BBox, bbox2: BBox) {
+function doBBoxOverlap(bbox1: readonly number[], bbox2: readonly number[]) {
   if (bbox1[0] > bbox2[0]) {
     return false;
   }

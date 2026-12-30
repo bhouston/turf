@@ -193,6 +193,17 @@ function createContourLines(
   return contours;
 }
 
+// get the linear interpolation fraction of how far z is between z0 and z1
+// See https://github.com/fschutt/marching-squares/blob/master/src/lib.rs
+function frac(threshold: number, z0: number, z1: number): number {
+  if (z0 === z1) {
+    return 0.5;
+  }
+
+  let t = (threshold - z0) / (z1 - z0);
+  return t > 1 ? 1 : t < 0 ? 0 : t;
+}
+
 /**
  * Run marching squares across the matrix and calculate the implied counterclockwise ordered line segments from each cell.
  * @see https://en.wikipedia.org/wiki/Marching_squares for an visualization of the different cases
@@ -225,26 +236,26 @@ function getSegments(
           continue;
         case 1:
           segments.push([
-            [x + frac(bl, br), y],
-            [x, y + frac(bl, tl)],
+            [x + frac(threshold, bl, br), y],
+            [x, y + frac(threshold, bl, tl)],
           ]);
           break;
         case 2:
           segments.push([
-            [x + 1, y + frac(br, tr)],
-            [x + frac(bl, br), y],
+            [x + 1, y + frac(threshold, br, tr)],
+            [x + frac(threshold, bl, br), y],
           ]);
           break;
         case 3:
           segments.push([
-            [x + 1, y + frac(br, tr)],
-            [x, y + frac(bl, tl)],
+            [x + 1, y + frac(threshold, br, tr)],
+            [x, y + frac(threshold, bl, tl)],
           ]);
           break;
         case 4:
           segments.push([
-            [x + frac(tl, tr), y + 1],
-            [x + 1, y + frac(br, tr)],
+            [x + frac(threshold, tl, tr), y + 1],
+            [x + 1, y + frac(threshold, br, tr)],
           ]);
           break;
         case 5: {
@@ -255,23 +266,23 @@ function getSegments(
           if (above) {
             segments.push(
               [
-                [x + frac(tl, tr), y + 1],
-                [x, y + frac(bl, tl)],
+                [x + frac(threshold, tl, tr), y + 1],
+                [x, y + frac(threshold, bl, tl)],
               ],
               [
-                [x + frac(bl, br), y],
-                [x + 1, y + frac(br, tr)],
+                [x + frac(threshold, bl, br), y],
+                [x + 1, y + frac(threshold, br, tr)],
               ]
             );
           } else {
             segments.push(
               [
-                [x + frac(tl, tr), y + 1],
-                [x + 1, y + frac(br, tr)],
+                [x + frac(threshold, tl, tr), y + 1],
+                [x + 1, y + frac(threshold, br, tr)],
               ],
               [
-                [x + frac(bl, br), y],
-                [x, y + frac(bl, tl)],
+                [x + frac(threshold, bl, br), y],
+                [x, y + frac(threshold, bl, tl)],
               ]
             );
           }
@@ -279,26 +290,26 @@ function getSegments(
         }
         case 6:
           segments.push([
-            [x + frac(tl, tr), y + 1],
-            [x + frac(bl, br), y],
+            [x + frac(threshold, tl, tr), y + 1],
+            [x + frac(threshold, bl, br), y],
           ]);
           break;
         case 7:
           segments.push([
-            [x + frac(tl, tr), y + 1],
-            [x, y + frac(bl, tl)],
+            [x + frac(threshold, tl, tr), y + 1],
+            [x, y + frac(threshold, bl, tl)],
           ]);
           break;
         case 8:
           segments.push([
-            [x, y + frac(bl, tl)],
-            [x + frac(tl, tr), y + 1],
+            [x, y + frac(threshold, bl, tl)],
+            [x + frac(threshold, tl, tr), y + 1],
           ]);
           break;
         case 9:
           segments.push([
-            [x + frac(bl, br), y],
-            [x + frac(tl, tr), y + 1],
+            [x + frac(threshold, bl, br), y],
+            [x + frac(threshold, tl, tr), y + 1],
           ]);
           break;
         case 10: {
@@ -308,23 +319,23 @@ function getSegments(
           if (above) {
             segments.push(
               [
-                [x, y + frac(bl, tl)],
-                [x + frac(bl, br), y],
+                [x, y + frac(threshold, bl, tl)],
+                [x + frac(threshold, bl, br), y],
               ],
               [
-                [x + 1, y + frac(br, tr)],
-                [x + frac(tl, tr), y + 1],
+                [x + 1, y + frac(threshold, br, tr)],
+                [x + frac(threshold, tl, tr), y + 1],
               ]
             );
           } else {
             segments.push(
               [
-                [x, y + frac(bl, tl)],
-                [x + frac(tl, tr), y + 1],
+                [x, y + frac(threshold, bl, tl)],
+                [x + frac(threshold, tl, tr), y + 1],
               ],
               [
-                [x + 1, y + frac(br, tr)],
-                [x + frac(bl, br), y],
+                [x + 1, y + frac(threshold, br, tr)],
+                [x + frac(threshold, bl, br), y],
               ]
             );
           }
@@ -332,26 +343,26 @@ function getSegments(
         }
         case 11:
           segments.push([
-            [x + 1, y + frac(br, tr)],
-            [x + frac(tl, tr), y + 1],
+            [x + 1, y + frac(threshold, br, tr)],
+            [x + frac(threshold, tl, tr), y + 1],
           ]);
           break;
         case 12:
           segments.push([
-            [x, y + frac(bl, tl)],
-            [x + 1, y + frac(br, tr)],
+            [x, y + frac(threshold, bl, tl)],
+            [x + 1, y + frac(threshold, br, tr)],
           ]);
           break;
         case 13:
           segments.push([
-            [x + frac(bl, br), y],
-            [x + 1, y + frac(br, tr)],
+            [x + frac(threshold, bl, br), y],
+            [x + 1, y + frac(threshold, br, tr)],
           ]);
           break;
         case 14:
           segments.push([
-            [x, y + frac(bl, tl)],
-            [x + frac(bl, br), y],
+            [x, y + frac(threshold, bl, tl)],
+            [x + frac(threshold, bl, br), y],
           ]);
           break;
         case 15:
@@ -362,17 +373,6 @@ function getSegments(
   }
 
   return segments;
-
-  // get the linear interpolation fraction of how far z is between z0 and z1
-  // See https://github.com/fschutt/marching-squares/blob/master/src/lib.rs
-  function frac(z0: number, z1: number): number {
-    if (z0 === z1) {
-      return 0.5;
-    }
-
-    let t = (threshold - z0) / (z1 - z0);
-    return t > 1 ? 1 : t < 0 ? 0 : t;
-  }
 }
 
 /**

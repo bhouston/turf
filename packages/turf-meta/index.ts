@@ -314,12 +314,10 @@ function coordReduce<Reducer>(
       geometryIndex
     ) {
       if (coordIndex === 0 && initialValue === undefined)
-        // @ts-expect-error: Known type conflict
-        previousValue = currentCoord;
+        previousValue = currentCoord as Reducer;
       else
         previousValue = callback(
-          // @ts-expect-error: Known type conflict
-          previousValue,
+          previousValue as Reducer,
           currentCoord,
           coordIndex,
           featureIndex,
@@ -329,8 +327,7 @@ function coordReduce<Reducer>(
     },
     excludeWrapCoord
   );
-  // @ts-expect-error: Known type conflict
-  return previousValue;
+  return previousValue as Reducer;
 }
 
 /**
@@ -551,13 +548,15 @@ function featureReduce<
   var previousValue = initialValue;
   featureEach(geojson, function (currentFeature, featureIndex) {
     if (featureIndex === 0 && initialValue === undefined)
-      // @ts-expect-error: Known type conflict
-      previousValue = currentFeature;
-    // @ts-expect-error: Known type conflict
-    else previousValue = callback(previousValue, currentFeature, featureIndex);
+      previousValue = currentFeature as Reducer;
+    else
+      previousValue = callback(
+        previousValue as Reducer,
+        currentFeature,
+        featureIndex
+      );
   });
-  // @ts-expect-error: Known type conflict
-  return previousValue;
+  return previousValue as Reducer;
 }
 
 /**
@@ -807,22 +806,19 @@ function geomReduce<
       featureId
     ) {
       if (featureIndex === 0 && initialValue === undefined)
-        // @ts-expect-error: Known type conflict
-        previousValue = currentGeometry;
+        previousValue = currentGeometry as Reducer;
       else
         previousValue = callback(
-          // @ts-expect-error: Known type conflict
-          previousValue,
-          currentGeometry,
+          previousValue as Reducer,
+          currentGeometry as G,
           featureIndex,
-          featureProperties,
-          featureBBox,
-          featureId
+          featureProperties as P,
+          featureBBox as BBox,
+          featureId as Id
         );
     }
   );
-  // @ts-expect-error: Known type conflict
-  return previousValue;
+  return previousValue as Reducer;
 }
 
 /** Given a specific shape of Geometry, map any Multi* types to their singular version */

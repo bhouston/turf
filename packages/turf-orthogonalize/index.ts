@@ -540,6 +540,9 @@ function segmentsCross(
 
 // The 2D cross product (b - a) × (c - a), known as the orientation test. Its sign says which side of
 // the line through a and b the point c is on, and it is zero when all three are collinear
+/**
+ * @ensures Object.is(result, (bx - ax) * (cy - ay) - (by - ay) * (cx - ax))
+ */
 function measureOrientation(
   ax: number,
   ay: number,
@@ -588,6 +591,10 @@ function conjugateGradient(
   return solution;
 }
 
+/**
+ * @requires b.length >= a.length
+ * @ensures implies(a.length === 0, result === 0)
+ */
 function dot(a: number[], b: number[]) {
   let sum = 0;
   for (let i = 0; i < a.length; i++) sum += a[i] * b[i];

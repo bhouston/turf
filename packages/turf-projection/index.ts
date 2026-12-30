@@ -129,6 +129,10 @@ function convertToMercator(lonLat: number[]) {
  * @private
  * @param {Array<number>} xy Mercator [x, y] point
  * @returns {Array<number>} WGS84 [lon, lat] point
+ * @requires xy.length >= 2
+ * @requires -20037508.4 <= xy[0] && xy[0] <= 20037508.4 && -20037508.4 <= xy[1] && xy[1] <= 20037508.4
+ * @ensures result.length === 2
+ * @ensures Object.is(result[0], xy[0] * (180 / Math.PI) / 6378137.0)
  */
 function convertToWgs84(xy: number[]) {
   // 3857 properties.
@@ -147,6 +151,8 @@ function convertToWgs84(xy: number[]) {
  * @private
  * @param {number} x input
  * @returns {number} -1|0|1 output
+ * @ensures (result > 0) === (x > 0) && (result < 0) === (x < 0)
+ * @ensures result === -1 || result === 0 || result === 1
  */
 function sign(x: number) {
   return x < 0 ? -1 : x > 0 ? 1 : 0;

@@ -168,6 +168,9 @@ function doesMultiPointCrossPoly(multiPoint: MultiPoint, polygon: Polygon) {
  * @param {number[]} pt coord pair of point to check
  * @param {boolean} incEnd whether the point is allowed to fall on the line ends
  * @returns {boolean} true/false
+ * @requires lineSegmentStart.length >= 2 && lineSegmentEnd.length >= 2 && pt.length >= 2
+ * @ensures implies((pt[0] - lineSegmentStart[0]) * (lineSegmentEnd[1] - lineSegmentStart[1]) - (pt[1] - lineSegmentStart[1]) * (lineSegmentEnd[0] - lineSegmentStart[0]) !== 0, !result)
+ * @ensures implies(!incEnd && pt[0] === lineSegmentStart[0] && pt[1] === lineSegmentStart[1], !result)
  */
 function isPointOnLineSegment(
   lineSegmentStart: number[],

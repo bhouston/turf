@@ -134,6 +134,10 @@ function createIsoLines(
 
 // get the linear interpolation fraction of how far z is between z0 and z1
 // See https://github.com/fschutt/marching-squares/blob/master/src/lib.rs
+/**
+ * @ensures !(result < 0) && !(result > 1)
+ * @ensures implies(z0 === z1, result === 0.5)
+ */
 function frac(threshold: number, z0: number, z1: number): number {
   if (z0 === z1) {
     return 0.5;

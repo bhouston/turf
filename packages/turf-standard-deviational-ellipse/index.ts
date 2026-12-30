@@ -178,6 +178,8 @@ function standardDeviationalEllipse(
  * @param {Position} coordinates Array of [x_i, y_i]
  * @param {Position} center Array of [X, Y]
  * @returns {Object} { x: n, y: m }
+ * @requires coordinates.length >= 2 && center.length >= 2
+ * @ensures Object.is(result.x, coordinates[0] - center[0]) && Object.is(result.y, coordinates[1] - center[1])
  */
 function getDeviations(
   coordinates: Position,

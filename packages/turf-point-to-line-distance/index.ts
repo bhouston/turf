@@ -129,6 +129,10 @@ function distanceToSegment(
   return rhumbDistance(p, Pb, { units: "degrees" });
 }
 
+/**
+ * @requires u.length >= 2 && v.length >= 2
+ * @ensures Object.is(result, u[0] * v[0] + u[1] * v[1])
+ */
 function dot(u: number[], v: number[]) {
   return u[0] * v[0] + u[1] * v[1];
 }

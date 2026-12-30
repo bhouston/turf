@@ -197,6 +197,8 @@ const K_TABLE = {
  * @param {Array<number>} pt point [x,y]
  * @param {BBox} bbox BBox [west, south, east, north]
  * @returns {boolean} true/false if point is inside BBox
+ * @requires pt.length >= 2 && bbox.length >= 4
+ * @ensures result === (bbox[0] <= pt[0] && pt[0] <= bbox[2] && bbox[1] <= pt[1] && pt[1] <= bbox[3])
  */
 function inBBox(pt: readonly number[], bbox: readonly number[]) {
   return (
@@ -209,9 +211,14 @@ function inBBox(pt: readonly number[], bbox: readonly number[]) {
  * @private
  * @param {number} num Number
  * @returns {number} the factorial of num
+ * @requires Number.isSafeInteger(num) && 0 <= num && num <= 1000000
+ * @ensures implies(num <= 1, result === 1)
  */
 function factorial(num: number) {
   let result: number = 1;
+  /**
+   * @invariant 2 <= i && implies(num <= 1, result === 1)
+   */
   for (let i = 2; i <= num; i++) {
     result = result * i;
   }

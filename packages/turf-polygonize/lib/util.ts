@@ -3,6 +3,11 @@ import { booleanPointInPolygon } from "@turf/boolean-point-in-polygon";
 import { point } from "@turf/helpers";
 
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/sign#Polyfill
+/**
+ * @ensures (result > 0) === (x > 0) && (result < 0) === (x < 0)
+ * @ensures Number.isNaN(result) === Number.isNaN(x)
+ * @ensures Number.isNaN(result) || result === -1 || result === 0 || result === 1
+ */
 function mathSign(x: number) {
   return x > 0 ? 1 : x < 0 ? -1 : +x;
 }
@@ -20,6 +25,10 @@ function mathSign(x: number) {
  * @returns {number} - 1 if q is ccw (left) from p1->p2,
  *    -1 if q is cw (right) from p1->p2,
  *     0 if q is colinear with p1->p2
+ * @requires p1.length >= 2 && p2.length >= 2 && q.length >= 2
+ * @ensures (result > 0) === ((p2[0] - p1[0]) * (q[1] - p2[1]) - (q[0] - p2[0]) * (p2[1] - p1[1]) > 0)
+ * @ensures (result < 0) === ((p2[0] - p1[0]) * (q[1] - p2[1]) - (q[0] - p2[0]) * (p2[1] - p1[1]) < 0)
+ * @ensures Number.isNaN(result) || result === -1 || result === 0 || result === 1
  */
 export function orientationIndex(p1: number[], p2: number[], q: number[]) {
   const dx1 = p2[0] - p1[0],
@@ -82,6 +91,8 @@ export function envelopeContains(
  * @param {number[]} coord1 - First coordinate
  * @param {number[]} coord2 - Second coordinate
  * @returns {boolean} - True if coordinates are equal
+ * @requires coord1.length >= 2 && coord2.length >= 2
+ * @ensures result === (coord1[0] === coord2[0] && coord1[1] === coord2[1])
  */
 export function coordinatesEqual(coord1: number[], coord2: number[]) {
   return coord1[0] === coord2[0] && coord1[1] === coord2[1];

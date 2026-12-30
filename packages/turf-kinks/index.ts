@@ -104,6 +104,9 @@ function kinks<T extends LineString | MultiLineString | Polygon | MultiPolygon>(
 }
 
 // modified from http://jsfiddle.net/justin_c_rounds/Gd2S2/light/
+/**
+ * @ensures implies((line2EndY - line2StartY) * (line1EndX - line1StartX) - (line2EndX - line2StartX) * (line1EndY - line1StartY) === 0, result === null)
+ */
 function lineIntersects(
   line1StartX: number,
   line1StartY: number,

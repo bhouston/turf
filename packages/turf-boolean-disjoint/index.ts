@@ -197,6 +197,12 @@ function isPolyInPoly(
   return false;
 }
 
+/**
+ * @requires lineSegmentStart.length >= 2 && lineSegmentEnd.length >= 2 && pt.length >= 2
+ * @ensures implies((pt[0] - lineSegmentStart[0]) * (lineSegmentEnd[1] - lineSegmentStart[1]) - (pt[1] - lineSegmentStart[1]) * (lineSegmentEnd[0] - lineSegmentStart[0]) !== 0, !result)
+ * @requires lineSegmentStart[0] !== lineSegmentEnd[0] || lineSegmentStart[1] !== lineSegmentEnd[1]
+ * @ensures implies(result, ((lineSegmentStart[0] <= pt[0] && pt[0] <= lineSegmentEnd[0]) || (lineSegmentEnd[0] <= pt[0] && pt[0] <= lineSegmentStart[0])) || ((lineSegmentStart[1] <= pt[1] && pt[1] <= lineSegmentEnd[1]) || (lineSegmentEnd[1] <= pt[1] && pt[1] <= lineSegmentStart[1])))
+ */
 function isPointOnLineSegment(
   lineSegmentStart: Position,
   lineSegmentEnd: Position,
@@ -230,6 +236,8 @@ function isPointOnLineSegment(
  * @param {Position} pair1 point [x,y]
  * @param {Position} pair2 point [x,y]
  * @returns {boolean} true if coord pairs match, false otherwise
+ * @requires pair1.length >= 2 && pair2.length >= 2
+ * @ensures result === (pair1[0] === pair2[0] && pair1[1] === pair2[1])
  */
 function compareCoords(pair1: Position, pair2: Position) {
   return pair1[0] === pair2[0] && pair1[1] === pair2[1];

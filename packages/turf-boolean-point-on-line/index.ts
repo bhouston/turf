@@ -71,6 +71,8 @@ function booleanPointOnLine(
  * @param {number} epsilon Fractional number to compare with the cross product result. Useful for dealing with floating points such as lng/lat points
  * If true which end to ignore.
  * @returns {boolean} true/false
+ * @requires lineSegmentStart.length >= 2 && lineSegmentEnd.length >= 2 && pt.length >= 2
+ * @ensures implies(epsilon === null && (pt[0] - lineSegmentStart[0]) * (lineSegmentEnd[1] - lineSegmentStart[1]) - (pt[1] - lineSegmentStart[1]) * (lineSegmentEnd[0] - lineSegmentStart[0]) !== 0, !result)
  */
 function isPointOnLineSegment(
   lineSegmentStart: number[],

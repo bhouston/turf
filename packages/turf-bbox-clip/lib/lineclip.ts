@@ -97,6 +97,16 @@ export function polygonclip(points: number[][], bbox: BBox): number[][] {
 
 // intersect a segment against one of the 4 lines that make up the bbox
 
+/**
+ * @requires a.length >= 2 && b.length >= 2 && bbox.length >= 4
+ * @requires edge === 1 || edge === 2 || edge === 4 || edge === 8
+ * @requires edge === 1 || edge === 2 ? a[0] !== b[0] : a[1] !== b[1]
+ * @ensures result !== null
+ * @ensures implies(edge === 1, Object.is(result![0], bbox[0]))
+ * @ensures implies(edge === 2, Object.is(result![0], bbox[2]))
+ * @ensures implies(edge === 4, Object.is(result![1], bbox[1]))
+ * @ensures implies(edge === 8, Object.is(result![1], bbox[3]))
+ */
 function intersect(
   a: readonly number[],
   b: readonly number[],
@@ -121,6 +131,12 @@ function intersect(
 //    mid  0001  0000  0010
 // bottom  0101  0100  0110
 
+/**
+ * @requires p.length >= 2 && bbox.length >= 4
+ * @requires p.every((x) => !Number.isNaN(x)) && bbox.every((x) => !Number.isNaN(x))
+ * @ensures 0 <= result && result <= 10
+ * @ensures (result === 0) === (bbox[0] <= p[0] && p[0] <= bbox[2] && bbox[1] <= p[1] && p[1] <= bbox[3])
+ */
 function bitCode(p: readonly number[], bbox: readonly number[]) {
   var code = 0;
 

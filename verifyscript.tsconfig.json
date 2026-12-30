@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.shared.json",
+  "include": ["packages/turf-*/index.ts", "packages/turf-*/lib/**/*.ts"],
+  "exclude": ["packages/*/dist", "packages/*/node_modules"],
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "paths": { "@turf/*": ["./packages/turf-*/index.ts"] }
+  }
+}

@@ -8,6 +8,12 @@
 // for 3D version, see 3d branch (configurability would draw significant performance overhead)
 
 // square distance between 2 points
+/**
+ * @requires p1.length >= 2 && p2.length >= 2
+ * @requires -1e6 <= p1[0] && p1[0] <= 1e6 && -1e6 <= p1[1] && p1[1] <= 1e6
+ * @requires -1e6 <= p2[0] && p2[0] <= 1e6 && -1e6 <= p2[1] && p2[1] <= 1e6
+ * @ensures result >= 0
+ */
 function getSqDist(p1: number[], p2: number[]) {
   var dx = p1[0] - p2[0],
     dy = p1[1] - p2[1];

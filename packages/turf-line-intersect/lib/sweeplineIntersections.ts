@@ -46,6 +46,11 @@ export function sweeplineIntersections(
   return runCheck(eventQueue, ignoreSelfIntersections);
 }
 
+/**
+ * @ensures result === 1 || result === -1
+ * @ensures implies(e1.p.x > e2.p.x, result === 1)
+ * @ensures implies(e1.p.x < e2.p.x, result === -1)
+ */
 function checkWhichEventIsLeft(e1: Event, e2: Event) {
   if (e1.p.x > e2.p.x) return 1;
   if (e1.p.x < e2.p.x) return -1;
@@ -61,6 +66,11 @@ function checkWhichEventIsLeft(e1: Event, e2: Event) {
   return 1;
 }
 
+/**
+ * @ensures result === 1 || result === -1
+ * @ensures implies(seg1.rightSweepEvent.p.x > seg2.rightSweepEvent.p.x, result === 1)
+ * @ensures implies(seg1.rightSweepEvent.p.x < seg2.rightSweepEvent.p.x, result === -1)
+ */
 function checkWhichSegmentHasRightEndpointFirst(seg1: Segment, seg2: Segment) {
   if (seg1.rightSweepEvent.p.x > seg2.rightSweepEvent.p.x) return 1;
   if (seg1.rightSweepEvent.p.x < seg2.rightSweepEvent.p.x) return -1;
@@ -165,6 +175,9 @@ class Event {
     this.isLeftEndpoint = null;
   }
 
+  /**
+   * @ensures result === (this.p.x === eventToCheck.p.x && this.p.y === eventToCheck.p.y)
+   */
   isSamePoint(eventToCheck: Event) {
     return this.p.x === eventToCheck.p.x && this.p.y === eventToCheck.p.y;
   }

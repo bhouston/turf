@@ -60,11 +60,16 @@ class Edge {
    *
    * @param {Edge} edge - Another Edge
    * @returns {boolean} - True if Edges are equal, False otherwise
+   * @ensures result === (this.from.id === edge.from.id && this.to.id === edge.to.id)
    */
   isEqual(edge: Edge) {
     return this.from.id === edge.from.id && this.to.id === edge.to.id;
   }
 
+  /**
+   * @requires Number.isSafeInteger(this.from.id) && Number.isSafeInteger(this.to.id)
+   * @ensures result === `Edge { ${this.from.id} -> ${this.to.id} }`
+   */
   toString() {
     return `Edge { ${this.from.id} -> ${this.to.id} }`;
   }

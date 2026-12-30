@@ -145,6 +145,10 @@ export function geojsonPolygonSelfIntersections<T>(
 }
 
 // Function to compute where two lines (not segments) intersect. From https://en.wikipedia.org/wiki/Line%E2%80%93line_intersection
+/**
+ * @requires start0.length === 2 && end0.length === 2 && start1.length === 2 && end1.length === 2
+ * @ensures implies((start0[0] - end0[0]) * (start1[1] - end1[1]) - (start0[1] - end0[1]) * (start1[0] - end1[0]) === 0, result === null)
+ */
 function intersect(
   start0: number[],
   end0: number[],
@@ -176,6 +180,11 @@ function intersect(
 }
 
 // Function to compare Arrays of numbers. From http://stackoverflow.com/questions/7837456/how-to-compare-arrays-in-javascript
+/**
+ * @ensures implies(result, array1.length === array2.length)
+ * @ensures implies(result, array1.every((x, i) => x === array2[i]))
+ * @ensures implies(!result, array1.length !== array2.length || array1.some((x, i) => x !== array2[i]))
+ */
 function equalArrays(array1: readonly number[], array2: readonly number[]) {
   // if the other array is a falsy value, return
   if (!array1 || !array2) return false;
@@ -183,6 +192,10 @@ function equalArrays(array1: readonly number[], array2: readonly number[]) {
   // compare lengths - can save a lot of time
   if (array1.length !== array2.length) return false;
 
+  /**
+   * @invariant 0 <= i && i <= array1.length
+   * @invariant forall(0, i, (k) => array1[k] === array2[k])
+   */
   for (var i = 0, l = array1.length; i < l; i++) {
     if (array1[i] !== array2[i]) return false;
   }

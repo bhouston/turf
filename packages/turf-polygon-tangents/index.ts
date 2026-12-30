@@ -136,14 +136,26 @@ function processPolygon(
   return [rtan, ltan];
 }
 
+/**
+ * @requires point1.length >= 2 && point2.length >= 2 && point3.length >= 2
+ * @ensures result === ((point2[0] - point1[0]) * (point3[1] - point1[1]) - (point3[0] - point1[0]) * (point2[1] - point1[1]) > 0)
+ */
 function isAbove(point1: Position, point2: Position, point3: Position) {
   return isLeft(point1, point2, point3) > 0;
 }
 
+/**
+ * @requires point1.length >= 2 && point2.length >= 2 && point3.length >= 2
+ * @ensures result === ((point2[0] - point1[0]) * (point3[1] - point1[1]) - (point3[0] - point1[0]) * (point2[1] - point1[1]) < 0)
+ */
 function isBelow(point1: Position, point2: Position, point3: Position) {
   return isLeft(point1, point2, point3) < 0;
 }
 
+/**
+ * @requires point1.length >= 2 && point2.length >= 2 && point3.length >= 2
+ * @ensures Object.is(result, (point2[0] - point1[0]) * (point3[1] - point1[1]) - (point3[0] - point1[0]) * (point2[1] - point1[1]))
+ */
 function isLeft(point1: Position, point2: Position, point3: Position) {
   return (
     (point2[0] - point1[0]) * (point3[1] - point1[1]) -

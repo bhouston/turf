@@ -21,6 +21,11 @@ function getHeap() {
   });
 }
 
+/**
+ * @requires Number.isFinite(pos0.x) && Number.isFinite(pos0.y) && Number.isFinite(pos1.x) && Number.isFinite(pos1.y)
+ * @ensures result >= 0
+ * @ensures implies(pos0.x === pos1.x && pos0.y === pos1.y, result === 0)
+ */
 function manhattan(
   pos0: { readonly x: number; readonly y: number },
   pos1: { readonly x: number; readonly y: number }
@@ -30,6 +35,11 @@ function manhattan(
   return d1 + d2;
 }
 
+/**
+ * @requires -1000000 <= pos0.x && pos0.x <= 1000000 && -1000000 <= pos0.y && pos0.y <= 1000000
+ * @requires -1000000 <= pos1.x && pos1.x <= 1000000 && -1000000 <= pos1.y && pos1.y <= 1000000
+ * @ensures !Number.isNaN(result)
+ */
 function diagonal(
   pos0: { readonly x: number; readonly y: number },
   pos1: { readonly x: number; readonly y: number }
@@ -293,10 +303,17 @@ export class GridNode {
     this.y = y;
     this.weight = weight;
   }
+  /**
+   * @requires Number.isSafeInteger(this.x) && Number.isSafeInteger(this.y)
+   * @ensures result === "[" + this.x + " " + this.y + "]"
+   */
   toString() {
     return "[" + this.x + " " + this.y + "]";
   }
 
+  /**
+   * @ensures result === this.weight || Object.is(result, this.weight * 1.41421)
+   */
   getCost(fromNeighbor: GridNode) {
     // Take diagonal weight into consideration.
     if (
@@ -309,6 +326,9 @@ export class GridNode {
     return this.weight;
   }
 
+  /**
+   * @ensures result === (this.weight === 0)
+   */
   isWall() {
     return this.weight === 0;
   }
@@ -362,6 +382,9 @@ class BinaryHeap<T> {
     }
   }
 
+  /**
+   * @ensures result === this.content.length
+   */
   size() {
     return this.content.length;
   }

@@ -98,6 +98,12 @@ function createSegments(coords: number[][], properties: any) {
  * @param {Array<number>} coords1 Point coordinate
  * @param {Array<number>} coords2 Point coordinate
  * @returns {BBox} [west, south, east, north]
+ * @requires coords1.length >= 2 && coords2.length >= 2
+ * @requires !Number.isNaN(coords1[0]) && !Number.isNaN(coords1[1]) && !Number.isNaN(coords2[0]) && !Number.isNaN(coords2[1])
+ * @ensures result[0] <= coords1[0] && result[0] <= coords2[0] && (result[0] === coords1[0] || result[0] === coords2[0])
+ * @ensures result[1] <= coords1[1] && result[1] <= coords2[1] && (result[1] === coords1[1] || result[1] === coords2[1])
+ * @ensures result[2] >= coords1[0] && result[2] >= coords2[0] && (result[2] === coords1[0] || result[2] === coords2[0])
+ * @ensures result[3] >= coords1[1] && result[3] >= coords2[1] && (result[3] === coords1[1] || result[3] === coords2[1])
  */
 function bbox(
   coords1: number[],

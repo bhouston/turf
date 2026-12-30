@@ -175,6 +175,12 @@ class Spline {
   }
 }
 
+/**
+ * @requires 0 <= t && t <= 1
+ * @ensures Object.is(result.x, p2.x * (t * t * t) + c2.x * (3 * (t * t) * (1 - t)) + c1.x * (3 * t * (1 - t) * (1 - t)) + p1.x * ((1 - t) * (1 - t) * (1 - t)))
+ * @ensures Object.is(result.y, p2.y * (t * t * t) + c2.y * (3 * (t * t) * (1 - t)) + c1.y * (3 * t * (1 - t) * (1 - t)) + p1.y * ((1 - t) * (1 - t) * (1 - t)))
+ * @ensures Object.is(result.z, p2.z * (t * t * t) + c2.z * (3 * (t * t) * (1 - t)) + c1.z * (3 * t * (1 - t) * (1 - t)) + p1.z * ((1 - t) * (1 - t) * (1 - t)))
+ */
 function bezier(
   t: number,
   p1: Point,
@@ -189,6 +195,14 @@ function bezier(
     z: p2.z * b[0] + c2.z * b[1] + c1.z * b[2] + p1.z * b[3],
   };
 }
+/**
+ * @requires 0 <= t && t <= 1
+ * @ensures result.length === 4
+ * @ensures implies(t === 0, result[0] === 0 && result[1] === 0 && result[2] === 0 && result[3] === 1)
+ * @ensures implies(t === 1, result[0] === 1 && result[1] === 0 && result[2] === 0 && result[3] === 0)
+ * @ensures Object.is(result[0], t * t * t) && Object.is(result[1], 3 * (t * t) * (1 - t))
+ * @ensures Object.is(result[2], 3 * t * (1 - t) * (1 - t)) && Object.is(result[3], (1 - t) * (1 - t) * (1 - t))
+ */
 function B(t: number) {
   const t2 = t * t;
   const t3 = t2 * t;

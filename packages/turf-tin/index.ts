@@ -125,6 +125,10 @@ class Triangle {
   }
 }
 
+/**
+ * @requires Number.isFinite(a.x) && Number.isFinite(b.x)
+ * @ensures (result < 0) === (a.x > b.x) && (result > 0) === (a.x < b.x)
+ */
 function byX(a: { readonly x: number }, b: { readonly x: number }) {
   return b.x - a.x;
 }

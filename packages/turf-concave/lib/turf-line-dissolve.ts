@@ -82,6 +82,10 @@ function lineDissolve(
 }
 
 // [Number, Number] -> String
+/**
+ * @requires coord.length >= 2 && Number.isSafeInteger(coord[0]) && Number.isSafeInteger(coord[1])
+ * @ensures result === coord[0].toString() + "," + coord[1].toString()
+ */
 function coordId(coord: number[]) {
   return coord[0].toString() + "," + coord[1].toString();
 }

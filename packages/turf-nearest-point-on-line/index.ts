@@ -186,6 +186,9 @@ function nearestPointOnLine<G extends LineString | MultiLineString>(
 // A simple Vector3 type for cartesian operations.
 type Vector = [number, number, number];
 
+/**
+ * @ensures Object.is(result, v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2])
+ */
 function dot(v1: Vector, v2: Vector): number {
   const [v1x, v1y, v1z] = v1;
   const [v2x, v2y, v2z] = v2;
@@ -193,6 +196,11 @@ function dot(v1: Vector, v2: Vector): number {
 }
 
 // https://en.wikipedia.org/wiki/Cross_product
+/**
+ * @ensures Object.is(result[0], v1[1] * v2[2] - v1[2] * v2[1])
+ * @ensures Object.is(result[1], v1[2] * v2[0] - v1[0] * v2[2])
+ * @ensures Object.is(result[2], v1[0] * v2[1] - v1[1] * v2[0])
+ */
 function cross(v1: Vector, v2: Vector): Vector {
   const [v1x, v1y, v1z] = v1;
   const [v2x, v2y, v2z] = v2;

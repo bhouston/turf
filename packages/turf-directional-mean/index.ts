@@ -191,6 +191,9 @@ function getLengthOfLineString(line: Feature<LineString>, isPlanar: boolean) {
  * @private
  * @name bearingToCartesian
  * @param angle
+ * @requires -180 <= angle && angle <= 180
+ * @ensures -180 < result && result <= 180
+ * @ensures result === 90 - angle || result === 90 - angle - 360
  */
 function bearingToCartesian(angle: number): number {
   let result = 90 - angle;
@@ -231,6 +234,10 @@ function getCosAndSin(
   }
 }
 
+/**
+ * @requires -1000000 <= sin1 && sin1 <= 1000000 && 0.000000001 <= cos1 && cos1 <= 1000000
+ * @ensures !Number.isNaN(result)
+ */
 function getAngleBySinAndCos(sin1: number, cos1: number): number {
   let angle = 0;
   if (Math.abs(cos1) < 0.000000001) {

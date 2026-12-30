@@ -24,6 +24,7 @@ function ab(segment: [number, number][]): [number, number] {
  * @param {Array<number>} v1 coordinates [x, y]
  * @param {Array<number>} v2 coordinates [x, y]
  * @returns {number} Cross Product
+ * @ensures Object.is(result, v1[0] * v2[1] - v2[0] * v1[1])
  */
 function crossProduct(v1: [number, number], v2: [number, number]): number {
   return v1[0] * v2[1] - v2[0] * v1[1];
@@ -36,6 +37,7 @@ function crossProduct(v1: [number, number], v2: [number, number]): number {
  * @param {Array<number>} v1 coordinates [x, y]
  * @param {Array<number>} v2 coordinates [x, y]
  * @returns {Array<number>} Add
+ * @ensures Object.is(result[0], v1[0] + v2[0]) && Object.is(result[1], v1[1] + v2[1])
  */
 function add(v1: [number, number], v2: [number, number]): [number, number] {
   return [v1[0] + v2[0], v1[1] + v2[1]];
@@ -48,6 +50,7 @@ function add(v1: [number, number], v2: [number, number]): [number, number] {
  * @param {Array<number>} v1 coordinates [x, y]
  * @param {Array<number>} v2 coordinates [x, y]
  * @returns {Array<number>} Sub
+ * @ensures Object.is(result[0], v1[0] - v2[0]) && Object.is(result[1], v1[1] - v2[1])
  */
 function sub(v1: [number, number], v2: [number, number]): [number, number] {
   return [v1[0] - v2[0], v1[1] - v2[1]];
@@ -60,6 +63,7 @@ function sub(v1: [number, number], v2: [number, number]): [number, number] {
  * @param {number} s scalar
  * @param {Array<number>} v coordinates [x, y]
  * @returns {Array<number>} scalarMult
+ * @ensures Object.is(result[0], s * v[0]) && Object.is(result[1], s * v[1])
  */
 function scalarMult(s: number, v: [number, number]): [number, number] {
   return [s * v[0], s * v[1]];

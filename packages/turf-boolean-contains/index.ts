@@ -568,6 +568,11 @@ function isPointOnPolygonBoundary(point: Position, polygon: Polygon): boolean {
   });
 }
 
+/**
+ * @requires bbox1.length >= 4 && bbox2.length >= 4
+ * @requires bbox1.every((x) => !Number.isNaN(x)) && bbox2.every((x) => !Number.isNaN(x))
+ * @ensures result === (bbox1[0] <= bbox2[0] && bbox1[1] <= bbox2[1] && bbox1[2] >= bbox2[2] && bbox1[3] >= bbox2[3])
+ */
 function doBBoxOverlap(bbox1: readonly number[], bbox2: readonly number[]) {
   if (bbox1[0] > bbox2[0]) {
     return false;
@@ -591,11 +596,19 @@ function doBBoxOverlap(bbox1: readonly number[], bbox2: readonly number[]) {
  * @param {Position} pair1 point [x,y]
  * @param {Position} pair2 point [x,y]
  * @returns {boolean} true/false if coord pairs match
+ * @requires pair1.length >= 2 && pair2.length >= 2
+ * @ensures result === (pair1[0] === pair2[0] && pair1[1] === pair2[1])
  */
 function compareCoords(pair1: number[], pair2: number[]) {
   return pair1[0] === pair2[0] && pair1[1] === pair2[1];
 }
 
+/**
+ * @requires pair1.length >= 2 && pair2.length >= 2
+ * @ensures result.length === 2
+ * @ensures Object.is(result[0], (pair1[0] + pair2[0]) / 2)
+ * @ensures Object.is(result[1], (pair1[1] + pair2[1]) / 2)
+ */
 function getMidpoint(pair1: number[], pair2: number[]) {
   return [(pair1[0] + pair2[0]) / 2, (pair1[1] + pair2[1]) / 2];
 }

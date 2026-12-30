@@ -613,6 +613,11 @@ function windingOfRing(ring: number[][]) {
 }
 
 // Function to compare Arrays of numbers. From http://stackoverflow.com/questions/7837456/how-to-compare-arrays-in-javascript
+/**
+ * @ensures implies(result, array1.length === array2.length)
+ * @ensures implies(result, array1.every((x, i) => x === array2[i]))
+ * @ensures implies(!result, array1.length !== array2.length || array1.some((x, i) => x !== array2[i]))
+ */
 function equalArrays(array1: readonly number[], array2: readonly number[]) {
   // if the other array is a falsy value, return
   if (!array1 || !array2) return false;
@@ -620,6 +625,10 @@ function equalArrays(array1: readonly number[], array2: readonly number[]) {
   // compare lengths - can save a lot of time
   if (array1.length !== array2.length) return false;
 
+  /**
+   * @invariant 0 <= i && i <= array1.length
+   * @invariant forall(0, i, (k) => array1[k] === array2[k])
+   */
   for (var i = 0, l = array1.length; i < l; i++) {
     if (array1[i] !== array2[i]) return false;
   }
@@ -627,6 +636,12 @@ function equalArrays(array1: readonly number[], array2: readonly number[]) {
 }
 
 // Fix Javascript modulo for negative number. From http://stackoverflow.com/questions/4467539/javascript-modulo-not-behaving
+/**
+ * @numeric int
+ * @requires 0 < m && m <= 1000000000 && -1000000000 <= n && n <= 1000000000
+ * @ensures 0 <= result && result < m
+ * @ensures (result - n) % m === 0
+ */
 function modulo(n: number, m: number) {
   return ((n % m) + m) % m;
 }

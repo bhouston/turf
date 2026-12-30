@@ -145,6 +145,9 @@ function autoCompleteCoords(coords: Position[]) {
  * @private
  * @param {Array<number>} bbox BBox [west, south, east, north]
  * @returns {number} very quick area calculation
+ * @requires bbox.length >= 4
+ * @requires Number.isFinite(bbox[0]) && Number.isFinite(bbox[1]) && Number.isFinite(bbox[2]) && Number.isFinite(bbox[3])
+ * @ensures !(result < 0)
  */
 function calculateArea(bbox: readonly number[]) {
   var west = bbox[0];

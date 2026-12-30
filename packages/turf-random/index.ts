@@ -256,12 +256,21 @@ function vertexToCoordinate(hub: number[]) {
   };
 }
 
+/**
+ * @ensures -0.5 <= result && result < 0.5
+ */
 function rnd() {
   return Math.random() - 0.5;
 }
+/**
+ * @ensures -180 <= result && result < 180
+ */
 function lon() {
   return rnd() * 360;
 }
+/**
+ * @ensures -90 <= result && result < 90
+ */
 function lat() {
   return rnd() * 180;
 }

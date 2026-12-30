@@ -786,6 +786,8 @@ function isPointOnLineEnd(point: Point, line: LineString) {
  * @param {Position} pair1 point [x,y]
  * @param {Position} pair2 point [x,y]
  * @returns {boolean} true/false if coord pairs match
+ * @requires pair1.length >= 2 && pair2.length >= 2
+ * @ensures result === (pair1[0] === pair2[0] && pair1[1] === pair2[1])
  */
 function compareCoords(pair1: number[], pair2: number[]) {
   return pair1[0] === pair2[0] && pair1[1] === pair2[1];

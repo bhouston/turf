@@ -667,6 +667,8 @@ export function geometryCollection<
  *
  * turf.round(120.4321, 2)
  * //=120.43
+ * @requires Number.isInteger(precision) && -300 <= precision && precision <= 300
+ * @ensures !(precision < 0)
  */
 export function round(num: number, precision = 0): number {
   if (precision && !(precision >= 0)) {
@@ -873,6 +875,7 @@ export function isNumber(num: any): boolean {
  * //=true
  * turf.isObject('foo')
  * //=false
+ * @ensures implies(input === null, !result)
  */
 export function isObject(input: any): boolean {
   return input !== null && typeof input === "object" && !Array.isArray(input);

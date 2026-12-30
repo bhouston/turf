@@ -176,6 +176,8 @@ function cleanLine(line: Position[], type: string) {
  * @param {Position} pt1 point
  * @param {Position} pt2 point
  * @returns {boolean} true if they are equals
+ * @requires pt1.length >= 2 && pt2.length >= 2
+ * @ensures result === (pt1[0] === pt2[0] && pt1[1] === pt2[1])
  */
 function equals(pt1: Position, pt2: Position) {
   return pt1[0] === pt2[0] && pt1[1] === pt2[1];

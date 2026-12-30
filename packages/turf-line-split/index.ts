@@ -255,6 +255,8 @@ function findClosestFeature(
  * @param {Array<number>} pt1 point
  * @param {Array<number>} pt2 point
  * @returns {boolean} true if they are equals
+ * @requires pt1.length >= 2 && pt2.length >= 2
+ * @ensures result === (pt1[0] === pt2[0] && pt1[1] === pt2[1])
  */
 function pointsEquals(pt1: number[], pt2: number[]) {
   return pt1[0] === pt2[0] && pt1[1] === pt2[1];

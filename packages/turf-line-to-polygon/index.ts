@@ -148,6 +148,7 @@ function autoCompleteCoords(coords: Position[]) {
  * @requires bbox.length >= 4
  * @requires Number.isFinite(bbox[0]) && Number.isFinite(bbox[1]) && Number.isFinite(bbox[2]) && Number.isFinite(bbox[3])
  * @ensures !(result < 0)
+ * @ensures Object.is(result, Math.abs(bbox[0] - bbox[2]) * Math.abs(bbox[1] - bbox[3]))
  */
 function calculateArea(bbox: readonly number[]) {
   var west = bbox[0];

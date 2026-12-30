@@ -25,6 +25,7 @@ function getHeap() {
  * @requires Number.isFinite(pos0.x) && Number.isFinite(pos0.y) && Number.isFinite(pos1.x) && Number.isFinite(pos1.y)
  * @ensures result >= 0
  * @ensures implies(pos0.x === pos1.x && pos0.y === pos1.y, result === 0)
+ * @ensures Object.is(result, Math.abs(pos1.x - pos0.x) + Math.abs(pos1.y - pos0.y))
  */
 function manhattan(
   pos0: { readonly x: number; readonly y: number },
@@ -39,6 +40,7 @@ function manhattan(
  * @requires -1000000 <= pos0.x && pos0.x <= 1000000 && -1000000 <= pos0.y && pos0.y <= 1000000
  * @requires -1000000 <= pos1.x && pos1.x <= 1000000 && -1000000 <= pos1.y && pos1.y <= 1000000
  * @ensures !Number.isNaN(result)
+ * @ensures Object.is(result, Math.abs(pos1.x - pos0.x) + Math.abs(pos1.y - pos0.y) + (Math.sqrt(2) - 2) * Math.min(Math.abs(pos1.x - pos0.x), Math.abs(pos1.y - pos0.y)))
  */
 function diagonal(
   pos0: { readonly x: number; readonly y: number },

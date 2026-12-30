@@ -4,11 +4,11 @@ The JSDoc comments of the functions below `packages/turf-*` contain contracts: `
 what a function needs, and `@ensures` states what it guarantees. VerifyScript proves them for all
 inputs.
 
-Run the check after `pnpm install --ignore-scripts` and before a build, because the packages find
-each other through their source files:
+Run the check after installing dependencies and before building so the packages resolve each
+other through their source files.
 
 ```sh
-npx verifyscript@0.0.22 check -p verifyscript.tsconfig.json
+pnpm verify
 ```
 
 Expected result: `66 verified, 0 diagnostics`.

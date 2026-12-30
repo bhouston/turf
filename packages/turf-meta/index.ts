@@ -303,7 +303,7 @@ function coordReduce<Reducer>(
   initialValue?: Reducer,
   excludeWrapCoord?: boolean
 ): Reducer {
-  var previousValue = initialValue;
+  var previousValue: any = initialValue;
   coordEach(
     geojson,
     function (
@@ -314,10 +314,10 @@ function coordReduce<Reducer>(
       geometryIndex
     ) {
       if (coordIndex === 0 && initialValue === undefined)
-        previousValue = currentCoord as Reducer;
+        previousValue = currentCoord;
       else
         previousValue = callback(
-          previousValue as Reducer,
+          previousValue,
           currentCoord,
           coordIndex,
           featureIndex,
@@ -327,7 +327,7 @@ function coordReduce<Reducer>(
     },
     excludeWrapCoord
   );
-  return previousValue as Reducer;
+  return previousValue;
 }
 
 /**
@@ -428,17 +428,17 @@ function propReduce<Reducer, P extends GeoJsonProperties = GeoJsonProperties>(
   ) => Reducer,
   initialValue?: Reducer
 ): Reducer {
-  var previousValue = initialValue;
-  // @ts-expect-error: Known type conflict
-  propEach(geojson, function (currentProperties, featureIndex) {
+  var previousValue: any = initialValue;
+  propEach(geojson as any, function (currentProperties, featureIndex) {
     if (featureIndex === 0 && initialValue === undefined)
-      // @ts-expect-error: Known type conflict
       previousValue = currentProperties;
     else
-      // @ts-expect-error: Known type conflict
-      previousValue = callback(previousValue, currentProperties, featureIndex);
+      previousValue = callback(
+        previousValue,
+        currentProperties as any,
+        featureIndex
+      );
   });
-  // @ts-expect-error: Known type conflict
   return previousValue;
 }
 
@@ -545,18 +545,13 @@ function featureReduce<
   ) => Reducer,
   initialValue?: Reducer
 ): Reducer {
-  var previousValue = initialValue;
+  var previousValue: any = initialValue;
   featureEach(geojson, function (currentFeature, featureIndex) {
     if (featureIndex === 0 && initialValue === undefined)
-      previousValue = currentFeature as Reducer;
-    else
-      previousValue = callback(
-        previousValue as Reducer,
-        currentFeature,
-        featureIndex
-      );
+      previousValue = currentFeature;
+    else previousValue = callback(previousValue, currentFeature, featureIndex);
   });
-  return previousValue as Reducer;
+  return previousValue;
 }
 
 /**
@@ -575,12 +570,10 @@ function featureReduce<
  * //= [[26, 37], [36, 53]]
  */
 function coordAll(geojson: AllGeoJSON): number[][] {
-  // @ts-expect-error: Known type conflict
-  var coords = [];
+  var coords: number[][] = [];
   coordEach(geojson, function (coord) {
     coords.push(coord);
   });
-  // @ts-expect-error: Known type conflict
   return coords;
 }
 
@@ -795,7 +788,7 @@ function geomReduce<
   ) => Reducer,
   initialValue?: Reducer
 ): Reducer {
-  var previousValue = initialValue;
+  var previousValue: any = initialValue;
   geomEach(
     geojson,
     function (
@@ -806,19 +799,19 @@ function geomReduce<
       featureId
     ) {
       if (featureIndex === 0 && initialValue === undefined)
-        previousValue = currentGeometry as Reducer;
+        previousValue = currentGeometry;
       else
         previousValue = callback(
-          previousValue as Reducer,
-          currentGeometry as G,
+          previousValue,
+          currentGeometry as any,
           featureIndex,
-          featureProperties as P,
-          featureBBox as BBox,
-          featureId as Id
+          featureProperties as any,
+          featureBBox as any,
+          featureId as any
         );
     }
   );
-  return previousValue as Reducer;
+  return previousValue;
 }
 
 /** Given a specific shape of Geometry, map any Multi* types to their singular version */
@@ -1027,7 +1020,7 @@ function flattenReduce<
   ) => Reducer,
   initialValue?: Reducer
 ): Reducer {
-  var previousValue = initialValue;
+  var previousValue: any = initialValue;
   flattenEach(
     geojson,
     function (currentFeature, featureIndex, multiFeatureIndex) {
@@ -1036,19 +1029,16 @@ function flattenReduce<
         multiFeatureIndex === 0 &&
         initialValue === undefined
       )
-        // @ts-expect-error: Known type conflict
         previousValue = currentFeature;
       else
         previousValue = callback(
-          // @ts-expect-error: Known type conflict
           previousValue,
-          currentFeature,
+          currentFeature as any,
           featureIndex,
           multiFeatureIndex
         );
     }
   );
-  // @ts-expect-error: Known type conflict
   return previousValue;
 }
 
@@ -1233,7 +1223,7 @@ function segmentReduce<
   ) => Reducer,
   initialValue?: Reducer
 ): Reducer {
-  var previousValue = initialValue;
+  var previousValue: any = initialValue;
   var started = false;
   segmentEach(
     geojson,
@@ -1245,7 +1235,6 @@ function segmentReduce<
       segmentIndex
     ) {
       if (started === false && initialValue === undefined)
-        // @ts-expect-error: Known type conflict
         previousValue = currentSegment;
       else
         previousValue = callback(
@@ -1259,7 +1248,6 @@ function segmentReduce<
       started = true;
     }
   );
-  // @ts-expect-error: Known type conflict
   return previousValue;
 }
 
@@ -1402,12 +1390,11 @@ function lineReduce<Reducer, P extends GeoJsonProperties = GeoJsonProperties>(
   ) => Reducer,
   initialValue?: Reducer
 ): Reducer {
-  var previousValue = initialValue;
+  var previousValue: any = initialValue;
   lineEach(
     geojson,
     function (currentLine, featureIndex, multiFeatureIndex, geometryIndex) {
       if (featureIndex === 0 && initialValue === undefined)
-        // @ts-expect-error: Known type conflict
         previousValue = currentLine;
       else
         previousValue = callback(
@@ -1419,7 +1406,6 @@ function lineReduce<Reducer, P extends GeoJsonProperties = GeoJsonProperties>(
         );
     }
   );
-  // @ts-expect-error: Known type conflict
   return previousValue;
 }
 
@@ -1482,7 +1468,7 @@ function findSegment<
 
   // Find FeatureIndex
   var properties = options.properties;
-  var geometry;
+  var geometry: any;
 
   switch (geojson.type) {
     case "FeatureCollection":
@@ -1497,8 +1483,7 @@ function findSegment<
       break;
     case "Point" as GeoJsonTypes:
     case "MultiPoint" as GeoJsonTypes:
-      // @ts-expect-error: Known type conflict
-      return null;
+      return null as any;
     case "LineString":
     case "Polygon":
     case "MultiLineString":
@@ -1510,18 +1495,15 @@ function findSegment<
   }
 
   // Find SegmentIndex
-  // @ts-expect-error: Known type conflict
-  if (geometry === null) return null;
+  if (geometry === null) return null as any;
   var coords = geometry.coordinates;
   switch (geometry.type) {
     case "Point" as GeoJsonTypes:
     case "MultiPoint" as GeoJsonTypes:
-      // @ts-expect-error: Known type conflict
-      return null;
+      return null as any;
     case "LineString":
       if (segmentIndex < 0) segmentIndex = coords.length + segmentIndex - 1;
       return lineString(
-        // @ts-expect-error: Known type conflict
         [coords[segmentIndex], coords[segmentIndex + 1]],
         properties,
         options
@@ -1532,9 +1514,7 @@ function findSegment<
         segmentIndex = coords[geometryIndex].length + segmentIndex - 1;
       return lineString(
         [
-          // @ts-expect-error: Known type conflict
           coords[geometryIndex][segmentIndex],
-          // @ts-expect-error: Known type conflict
           coords[geometryIndex][segmentIndex + 1],
         ],
         properties,
@@ -1547,9 +1527,7 @@ function findSegment<
         segmentIndex = coords[multiFeatureIndex].length + segmentIndex - 1;
       return lineString(
         [
-          // @ts-expect-error: Known type conflict
           coords[multiFeatureIndex][segmentIndex],
-          // @ts-expect-error: Known type conflict
           coords[multiFeatureIndex][segmentIndex + 1],
         ],
         properties,
@@ -1562,13 +1540,10 @@ function findSegment<
         geometryIndex = coords[multiFeatureIndex].length + geometryIndex;
       if (segmentIndex < 0)
         segmentIndex =
-          // @ts-expect-error: Known type conflict
           coords[multiFeatureIndex][geometryIndex].length - segmentIndex - 1;
       return lineString(
         [
-          // @ts-expect-error: Known type conflict
           coords[multiFeatureIndex][geometryIndex][segmentIndex],
-          // @ts-expect-error: Known type conflict
           coords[multiFeatureIndex][geometryIndex][segmentIndex + 1],
         ],
         properties,
@@ -1636,7 +1611,7 @@ function findPoint<
 
   // Find FeatureIndex
   var properties = options.properties;
-  var geometry;
+  var geometry: any;
 
   switch (geojson.type) {
     case "FeatureCollection":
@@ -1651,8 +1626,7 @@ function findPoint<
       break;
     case "Point":
     case "MultiPoint":
-      // @ts-expect-error: Known type conflict
-      return null;
+      return null as any;
     case "LineString":
     case "Polygon":
     case "MultiLineString":
@@ -1664,9 +1638,7 @@ function findPoint<
   }
 
   // Find Coord Index
-  // @ts-expect-error: Known type conflict
-  if (geometry === null) return null;
-  // @ts-expect-error: Known type conflict
+  if (geometry === null) return null as any;
   var coords = geometry.coordinates;
   switch (geometry.type) {
     case "Point":
